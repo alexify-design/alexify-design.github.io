@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121110">
+<meta name="color-scheme" content="dark">
 <title>The Bloom</title>
 <meta name="description" content="The Bloom: posters and photographs by Alex Marn, a designer in Bangkok. Each work with the story behind it.">
 <meta property="og:type" content="website">
@@ -27,7 +29,7 @@
    LAYOUT header; the reel across the middle; the focused work's title bottom-left, counter and filters bottom-right, a tick map at the foot */
 :root{color-scheme:dark;--bg:#121110;--ink:#EFE9DF;--grey:#9A9389;--line:rgba(239,233,223,.14);--accent:#D08A8F;--serif:'Instrument Serif',Georgia,'Times New Roman',serif;--sans:'Inter Tight',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;--ease:cubic-bezier(.22,.8,.18,1);--pad:max(3vw,16px)}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink)}
+html,body{margin:0;height:100%;overflow:hidden;background:#121110;color:var(--ink);overscroll-behavior:none}
 body{font:400 14px/1.45 var(--sans);-webkit-font-smoothing:antialiased;font-kerning:normal;user-select:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 a{color:inherit}
@@ -74,7 +76,9 @@ nav button:focus-visible{outline:none}
 .seg button[aria-pressed=true]{color:var(--ink)}
 .seg button[aria-pressed=true]::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--ink);margin-right:7px;vertical-align:middle;position:relative;top:-1px}
 .seg button:hover,.seg button:focus-visible{color:var(--ink);outline:none}
-.ticks{left:50%;bottom:30px;transform:translateX(-50%);display:flex;align-items:flex-end;gap:7px;height:30px}
+.ticks{left:50%;bottom:30px;transform:translateX(-50%);display:flex;align-items:flex-end;gap:7px;height:30px;padding:14px 10px 0;touch-action:none;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.ticks.scrub button{pointer-events:none}
+.lt .hd{min-width:0;gap:10px}.lt .hd .nm{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.lt .ctl{flex-shrink:0}
 .ticks button{width:2px;height:12px;background:#4A4640;transition:height .5s var(--ease),background .3s;position:relative;padding:0 4px;background-clip:content-box;box-sizing:content-box}
 .ticks button.on{height:26px;background-color:var(--ink)}
 .ticks button:hover{height:20px;background-color:var(--grey)}
@@ -106,7 +110,8 @@ nav button:focus-visible{outline:none}
 .lt{position:fixed;inset:0;z-index:20;color:#EFE9DF;display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr) minmax(240px,300px);grid-template-rows:auto minmax(0,1fr) auto;column-gap:clamp(20px,3vw,48px);padding:20px var(--pad) 18px;opacity:0;pointer-events:none;transition:opacity .45s}
 .lt.show{opacity:1;pointer-events:auto}
 .lt .bgk{position:absolute;inset:0;background:#141210;z-index:-2}
-.lt .amb{position:absolute;inset:-10%;z-index:-1;background-size:cover;background-position:center;filter:blur(90px) saturate(1.5);opacity:0;transform:scale(1.2);transition:opacity 1.2s}
+.lt .ambwrap{position:fixed;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
+.amb{position:absolute;inset:-10%;z-index:-1;background-size:cover;background-position:center;filter:blur(90px) saturate(1.5);opacity:0;transform:scale(1.2);transition:opacity 1.2s}
 .lt .amb.on{opacity:.42}
 .lt .hd{grid-column:1/4;display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:10px}
 .lt .hd .nm{font:400 22px/1 var(--serif)}
@@ -167,7 +172,7 @@ nav button:focus-visible{outline:none}
 .lt .strip button.on{opacity:1;transform:translateY(-6px)}
 .lt .strip button:focus-visible{outline:1px solid #EFE9DF}
 .open .cur{display:none}
-@media(max-width:860px){.lt{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 46vh auto auto auto;overflow-y:auto;row-gap:16px;align-content:start}.lt .left,.lt .right{min-height:auto}.lt .strip{min-height:70px}.lt .bgk{position:fixed}.lt .stage{height:46vh}.lt .hd,.lt .strip{grid-column:1}.lt .hd{grid-row:1}.lt .stage{grid-row:2}.lt .left{grid-row:3}.lt .right{grid-row:4}.lt .strip{grid-row:5}.lt .no{display:none}.loupe{display:none}}
+@media(max-width:860px){.lt{overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 46vh auto auto auto;overflow-y:auto;row-gap:16px;align-content:start}.lt .left,.lt .right{min-height:auto}.lt .strip{min-height:70px}.lt .bgk{position:fixed}.lt .stage{height:46vh}.lt .hd,.lt .strip{grid-column:1}.lt .hd{grid-row:1}.lt .stage{grid-row:2}.lt .left{grid-row:3}.lt .right{grid-row:4}.lt .strip{grid-row:5}.lt .no{display:none}.loupe{display:none}}
 /* opened work (old) */
 .panel{right:0;top:0;bottom:0;width:min(400px,100vw);display:flex;flex-direction:column;justify-content:flex-end;padding:90px var(--pad) 34px;transform:translateX(102%);transition:transform 1s var(--ease);z-index:12}
 .open .panel{transform:none}
@@ -246,7 +251,7 @@ nav button:focus-visible{outline:none}
 </div>
 <nav class="ui ticks" id="ticks" aria-label="Jump to a work"></nav>
 <section class="lt" id="lt" role="dialog" aria-modal="true" aria-label="A closer look at the work">
-<div class="bgk"></div><div class="amb" id="ambA"></div><div class="amb" id="ambB"></div>
+<div class="bgk"></div><div class="ambwrap"><div class="amb" id="ambA"></div><div class="amb" id="ambB"></div></div>
 <div class="hd"><p class="nm"><svg class="mark" viewBox="796 376 328 328" aria-hidden="true"><g class="spin"><path fill="#fff" d="M922.12,445.49c11.7-4.68,24.49-7.29,37.88-7.29s26.21,2.61,37.9,7.33c3.14-14.06,4.94-27.62,4.65-40.62-.42-9.69-11.52-22.13-21.7-24.56q-20.82-4.28-41.71,0c-10.15,2.43-21.28,14.87-21.7,24.56-.25,13,1.51,26.56,4.65,40.58h.03Z"/><path fill="#fff" d="M960,641.8c-13.39,0-26.18-2.57-37.88-7.33h0c.5-2.29,1.02-4.58,1.62-6.9v-.04l-3.77,6.1h.04c1.26-1.97,2.49-4.01,3.72-6.04l-1.61,6.88h-.03c-3.14,14.06-4.9,27.66-4.65,40.62.42,9.69,11.55,22.13,21.7,24.56q20.87,4.28,41.71,0c10.18-2.43,21.28-14.87,21.71-24.56.28-13-1.52-26.56-4.66-40.62-11.69,4.76-24.52,7.33-37.9,7.33H960Z"/><path fill="#fff" d="M1119.66,519.13c-2.43-10.15-14.86-21.28-24.55-21.67-13.04-.28-26.57,1.48-40.66,4.61,4.72,11.74,7.33,24.52,7.33,37.95s-2.57,26.17-7.29,37.87c14.05,3.17,27.62,4.93,40.62,4.65,9.69-.39,22.12-11.52,24.55-21.7Q1123.89,540.02,1119.66,519.13Z"/><path fill="#fff" d="M1054.49,577.89c-2.29-.49-4.62-1.06-6.94-1.65h-.04l6.13,3.76c-2-1.26-4-2.52-6.07-3.75L1054.49,577.89Z"/><path fill="#fff" d="M1053.64,580c-10.29,24.03-29.56,43.34-53.62,53.63,7.71,12.15,16.06,23,25.4,31.99,7.19,6.55,23.82,7.47,32.73,2q17.76-11.73,29.49-29.48c5.46-8.92,4.54-25.55-2.05-32.7-8.94-9.37-19.8-17.72-31.95-25.44h0Z"/><path fill="#fff" d="M999.98,633.63h.04l-3.77-6.1C997.48,629.61,998.75,631.62,999.98,633.63Z"/><path fill="#fff" d="M865.51,577.89c-4.72-11.7-7.3-24.48-7.3-37.87s2.58-26.18,7.3-37.91c-14.03-3.17-27.59-4.93-40.59-4.65-9.72.39-22.12,11.52-24.56,21.67q-4.28,20.87,0,41.71c2.44,10.18,14.84,21.31,24.56,21.7,13,.28,26.56-1.48,40.59-4.65h0Z"/><path fill="#fff" d="M866.39,499.99c10.28-24.06,29.59-43.36,53.62-53.62-7.72-12.15-16.07-23-25.44-31.99-7.15-6.58-23.81-7.46-32.73-2q-17.7,11.73-29.49,29.48c-5.42,8.92-4.54,25.55,2.05,32.7,8.98,9.37,19.83,17.72,31.99,25.43h0Z"/><path fill="#fff" d="M866.35,580c-12.15,7.72-22.97,16.07-31.95,25.44-6.59,7.15-7.47,23.78-2.05,32.7q11.79,17.75,29.49,29.48c8.92,5.47,25.58,4.55,32.73-2,9.37-8.99,17.69-19.84,25.4-31.99C895.95,623.34,876.64,604.03,866.35,580Z"/><path fill="#fff" d="M1053.6,499.99c12.16-7.71,23.05-16.06,31.99-25.43,6.59-7.15,7.51-23.78,2.05-32.7q-11.73-17.75-29.49-29.48c-8.91-5.46-25.54-4.58-32.73,2-9.37,8.99-17.69,19.84-25.4,31.99C1024.05,456.66,1043.32,475.93,1053.6,499.99Z"/><path fill="#fff" d="M996.3,452.41l1.6-6.88c-.49,2.29-1.05,4.58-1.62,6.9v.04l3.74-6.1c-1.27,1.97-2.49,4.01-3.72,6.04h0Z"/></g><g class="face"><path fill="#ffd13e" d="M1061.78,540.02c0,13.39-2.57,26.17-7.29,37.87q-.42,1.06-.85,2.11c-10.28,24.03-29.55,43.34-53.62,53.63h-.03c-.71.31-1.38.6-2.08.84-11.7,4.76-24.52,7.33-37.91,7.33s-26.18-2.57-37.87-7.33h-.04c-.7-.24-1.37-.53-2.08-.84h-.03c-24.03-10.29-43.34-29.6-53.62-53.63l-.85-2.11c-4.72-11.7-7.29-24.48-7.29-37.87s2.57-26.18,7.29-37.91c.28-.71.56-1.41.88-2.11,10.29-24.07,29.6-43.37,53.62-53.63.71-.31,1.38-.6,2.08-.88h.04c11.69-4.68,24.48-7.29,37.87-7.29s26.21,2.61,37.91,7.33c.7.24,1.41.56,2.11.84,24.03,10.29,43.3,29.56,53.59,53.63.32.7.6,1.37.84,2.07C1059.18,513.81,1061.78,526.59,1061.78,540.02Z"/><g><ellipse cx="928.91" cy="521.65" rx="9.96" ry="17.92"/><ellipse cx="991.09" cy="521.65" rx="9.96" ry="17.92"/></g><path d="M921.86,577.19h76.28" fill="none" stroke="#000" stroke-width="8.82"/></g></svg>The Bloom</p><div class="ctl"><button class="lb" id="lstory" aria-pressed="false"><span class="lg">Behind the story</span><span class="sm">Story</span></button><button class="lb" id="lprev" aria-label="Previous work">←</button><button class="lb" id="lnext" aria-label="Next work">→</button><button class="lb" id="lclose">Close</button></div></div>
 <div class="left" id="lleft"></div>
 <div class="stage" id="lstage"><img id="limg" alt=""><video id="lvid" playsinline controls preload="none" hidden></video><div class="bts" id="bts" aria-live="polite"><div class="in"><p class="k">Behind the story</p><p class="tx" id="btstx"></p><button class="lb" id="btsx">Back to the work</button></div></div></div>
@@ -535,9 +540,9 @@ const goTo=k=>{const it=list[(k+list.length)%list.length];tgt=cur+wrapD(it.pos-c
 addEventListener('wheel',e=>{if(document.querySelector('.sheet.open'))return;e.preventDefault();if(isOpen){if(Math.abs(e.deltaY)+Math.abs(e.deltaX)>30&&!wheelLock&&e.target!==limg){wheelLock=true;ltStep(e.deltaY+e.deltaX>0?1:-1);setTimeout(()=>wheelLock=false,750)}return}tgt+=(e.deltaY+e.deltaX)*PH*.0016;idleT=0;hideHint()},{passive:false});
 let wheelLock=false;
 const gl=$('gl');
-gl.addEventListener('pointerdown',e=>{if(isOpen)return;dragging=true;moved=0;lastX=downX=e.clientX;lastY=downY=e.clientY;gl.setPointerCapture(e.pointerId);gl.classList.add('grab')});
-addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(!dragging)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;moved+=Math.abs(dx)+Math.abs(dy);lastX=e.clientX;lastY=e.clientY;if(!isOpen){tgt-=(dx+(innerWidth<760?dy*.6:0))*VW/innerWidth*1.4;idleT=0;hideHint()}});
-const up=e=>{if(!dragging)return;dragging=false;gl.classList.remove('grab');if(isOpen)return;if(moved<6)clickAt(e.clientX,e.clientY)};
+gl.addEventListener('pointerdown',e=>{if(isOpen)return;flV=0;flT=0;dragging=true;moved=0;lastX=downX=e.clientX;lastY=downY=e.clientY;gl.setPointerCapture(e.pointerId);gl.classList.add('grab')});
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(!dragging)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;moved+=Math.abs(dx)+Math.abs(dy);lastX=e.clientX;lastY=e.clientY;if(!isOpen){const touch=e.pointerType!=='mouse',mul=touch?2.6:1.4,d=(dx+(innerWidth<760?dy*.6:0));tgt-=d*VW/innerWidth*mul;const now=performance.now(),dt=Math.max(1,now-(flT||now-16));flV=flV*.6+(d/dt)*.4;flT=now;idleT=0;hideHint()}});
+let flV=0,flT=0;const up=e=>{if(!dragging)return;dragging=false;gl.classList.remove('grab');if(isOpen)return;if(e.pointerType!=='mouse'&&performance.now()-flT<80&&Math.abs(flV)>.15){tgt-=flV*260*VW/innerWidth*2.6}flV=0;flT=0;if(moved<6)clickAt(e.clientX,e.clientY)};
 addEventListener('pointerup',up);addEventListener('pointercancel',()=>{dragging=false;gl.classList.remove('grab')});
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
 const pick=(x,y)=>{ndc.set(x/innerWidth*2-1,-(y/innerHeight*2-1));ray.setFromCamera(ndc,cam);const h=ray.intersectObjects(list.map(it=>it.mesh))[0];return h?h.object.userData.i:-1};
@@ -591,6 +596,10 @@ const setRoom=(f,keep)=>{if(f===room&&keep==null)return;SFX.room();if(f!=='photo
  items.forEach(it=>{it.shown=it.w.type===f;if(!it.shown)it.alpha=0});list=items.filter(it=>it.shown);layout();syncRoom();curCh=-1;
  const k=Math.max(0,list.findIndex(it=>it.w.i===keep));active=-1;const p=list[k].pos;cur=p+(cur-Math.round(cur));tgt=p;cur=p+PH*1.4*(Math.random()>.5?1:-1)};
 document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>setRoom(b.dataset.f));
+{const tk=$('ticks');let sc=false,sx=0;const pick=x=>{const bs=[...tk.querySelectorAll('button:not([hidden])')];let best=null,bd=1e9;bs.forEach(b=>{const r=b.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-x);if(d<bd){bd=d;best=b}});if(!best)return;const k=list.findIndex(it=>it.w.i===+best.dataset.go);if(k>=0){tgt=cur+wrapD(list[k].pos-cur);idleT=0;hideHint()}};
+ tk.addEventListener('pointerdown',e=>{if(isOpen)return;sc=true;sx=e.clientX;tk.setPointerCapture(e.pointerId);tk.classList.add('scrub');pick(e.clientX);e.preventDefault()});
+ tk.addEventListener('pointermove',e=>{if(sc)pick(e.clientX)});
+ const end=()=>{sc=false;tk.classList.remove('scrub')};tk.addEventListener('pointerup',end);tk.addEventListener('pointercancel',end)}
 $('ticks').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const k=list.findIndex(it=>it.w.i===+b.dataset.go);if(k>=0)goTo(k)});
 $('rows').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;closeSheets();if(!items[+b.dataset.go].shown)setRoom(W[+b.dataset.go].type,+b.dataset.go);const k=list.findIndex(it=>it.w.i===+b.dataset.go);goTo(k);setTimeout(openWork,RM?0:700)});
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.querySelector('.sheet.open'))closeSheets();else if(isOpen)closeWork();return}if(document.querySelector('.sheet.open'))return;
