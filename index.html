@@ -107,7 +107,7 @@ nav button:focus-visible{outline:none}
 .cur.big span{transform:translate(-50%,-50%) scale(1)}
 .cur.big span b{opacity:1}
 /* the light table: the opened work */
-.lt{position:fixed;inset:0;z-index:20;color:#EFE9DF;display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr) minmax(240px,300px);grid-template-rows:auto minmax(0,1fr) auto;column-gap:clamp(20px,3vw,48px);padding:20px var(--pad) 18px;opacity:0;pointer-events:none;transition:opacity .45s}
+.lt{position:fixed;inset:0;z-index:20;color:#EFE9DF;background-color:#121110;display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr) minmax(240px,300px);grid-template-rows:auto minmax(0,1fr) auto;column-gap:clamp(20px,3vw,48px);padding:20px var(--pad) 18px;opacity:0;pointer-events:none;transition:opacity .45s}
 .lt.show{opacity:1;pointer-events:auto}
 .lt .bgk{position:absolute;inset:0;background:#141210;z-index:-2}
 .lt .ambwrap{position:fixed;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
@@ -143,6 +143,7 @@ nav button:focus-visible{outline:none}
 .bts{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .7s var(--ease)}
 .lt.story-on .bts{opacity:1;pointer-events:auto}
 .bts .in{max-width:min(34em,86%);text-align:left}
+@media(max-width:860px){.bts{position:fixed;inset:0;z-index:40;background:rgba(18,17,16,.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);overflow-y:auto;place-items:start;padding:calc(env(safe-area-inset-top) + 96px) 28px calc(env(safe-area-inset-bottom) + 60px)}.bts .in{max-width:100%}.bts .tx{font-size:24px}}
 .bts .k{font:400 12px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:#D08A8F;margin-bottom:18px}
 .bts .tx{white-space:pre-line;font:400 clamp(20px,1.9vw,30px)/1.45 var(--serif);color:#F1EBE1;text-wrap:pretty;margin-bottom:26px}
 .lt.story-on .bts .tx{animation:up 1.1s var(--ease) .15s both}
@@ -172,7 +173,7 @@ nav button:focus-visible{outline:none}
 .lt .strip button.on{opacity:1;transform:translateY(-6px)}
 .lt .strip button:focus-visible{outline:1px solid #EFE9DF}
 .open .cur{display:none}
-@media(max-width:860px){.lt{overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 46vh auto auto auto;overflow-y:auto;row-gap:16px;align-content:start}.lt .left,.lt .right{min-height:auto}.lt .strip{min-height:70px}.lt .bgk{position:fixed}.lt .stage{height:46vh}.lt .hd,.lt .strip{grid-column:1}.lt .hd{grid-row:1}.lt .stage{grid-row:2}.lt .left{grid-row:3}.lt .right{grid-row:4}.lt .strip{grid-row:5}.lt .no{display:none}.loupe{display:none}}
+@media(max-width:860px){.lt{overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto auto;overflow-y:auto;row-gap:16px;align-content:start}.lt .left,.lt .right{min-height:auto}.lt .strip{min-height:70px}.lt .bgk{position:fixed}.lt .stage{height:62vh;transition:height .5s var(--ease)}.lt .hd,.lt .strip{grid-column:1}.lt .hd{grid-row:1}.lt .stage{grid-row:2}.lt .left{grid-row:3}.lt .right{grid-row:4}.lt .strip{grid-row:5}.lt .no{display:none}.loupe{display:none}}
 /* opened work (old) */
 .panel{right:0;top:0;bottom:0;width:min(400px,100vw);display:flex;flex-direction:column;justify-content:flex-end;padding:90px var(--pad) 34px;transform:translateX(102%);transition:transform 1s var(--ease);z-index:12}
 .open .panel{transform:none}
@@ -553,7 +554,8 @@ const panelHTML_old=w=>`<p class="n num">${w.no} / ${roomTot()}</p><h2>${esc(w.t
 /* ---------- the light table ---------- */
 const lt=$('lt'),limg=$('limg');let ltI=-1,ambFlip=false,storyOn=false;
 const setStory=v=>{storyOn=v;lt.classList.toggle('story-on',v);$('lstory').setAttribute('aria-pressed',v);if(v)SFX.page()};
-const fitRect=it=>{const st=$('lstage').getBoundingClientRect();const ar=it.ar;let w=st.width,h=w/ar;if(h>st.height){h=st.height;w=h*ar}return {cx:st.left+st.width/2,cy:st.top+st.height/2,w,h}};
+const mobLT=()=>innerWidth<=860;const setStageFor=ar=>{if(!mobLT()||!ar)return;const st=$('lstage');const w=st.getBoundingClientRect().width||innerWidth-32;st.style.height=Math.round(Math.min(innerHeight*0.72,w/ar))+'px'};
+const fitRect=it=>{setStageFor(it.ar);const st=$('lstage').getBoundingClientRect();const ar=it.ar;let w=st.width,h=w/ar;if(h>st.height){h=st.height;w=h*ar}return {cx:st.left+st.width/2,cy:st.top+st.height/2,w,h}};
 const openTargets=()=>{const it=list[active];if(!it)return;const r=fitRect(it);const wpp=VW/innerWidth;it.ot={x:(r.cx-innerWidth/2)*wpp,y:(innerHeight/2-r.cy)*wpp,w:r.w*wpp,h:r.h*wpp};list.forEach(o=>{if(o!==it)o.ot=null})};
 const scaleSVG=w=>{const [cw,ch]=w.cm;const k=150/185;const W2=300,base=165;const px=x=>x*k;
  const ww=px(cw),wh=px(ch),wx=150,wy=base-px(150)-wh/2;const pw=px(45),ph=px(172);
@@ -564,9 +566,9 @@ const scaleSVG=w=>{const [cw,ch]=w.cm;const k=150/185;const W2=300,base=165;cons
 let pg=0;const pimg=x=>(innerWidth<760||(innerWidth*Math.min(devicePixelRatio,2))<1300)?x.replace('img/','img/m/'):x;
 const fillLT=(dir)=>{const it=list[active],w=it.w;if(ltI!==w.i&&!w.pages)pg=0;ltI=w.i;const P=w.pages?w.pages[pg]:null;
  limg.src=P?pimg(P.img):w.src;const r=fitRect(it);limg.style.width=r.w+'px';limg.style.height=r.h+'px';
- if(P){const fit=()=>{if(!limg.naturalWidth)return;const sr=$('lstage').getBoundingClientRect(),ar=limg.naturalWidth/limg.naturalHeight;let ww=sr.width,hh=ww/ar;if(hh>sr.height){hh=sr.height;ww=hh*ar}limg.style.width=ww+'px';limg.style.height=hh+'px'};limg.onload=fit;if(limg.complete)fit()}else limg.onload=null;limg.alt=`${w.t}, ${typeName(w).toLowerCase()}, ${w.y}`;
+ if(P){const fit=()=>{if(!limg.naturalWidth)return;const ar=limg.naturalWidth/limg.naturalHeight;setStageFor(ar);const sr=$('lstage').getBoundingClientRect();let ww=sr.width,hh=ww/ar;if(hh>sr.height){hh=sr.height;ww=hh*ar}limg.style.width=ww+'px';limg.style.height=hh+'px'};limg.onload=fit;if(limg.complete)fit()}else limg.onload=null;limg.alt=`${w.t}, ${typeName(w).toLowerCase()}, ${w.y}`;
  limg.classList.remove('in-r','in-l');if(dir&&!RM){void limg.offsetWidth;limg.classList.add(dir>0?'in-r':'in-l')}
- {const v=$('lvid');if(P&&P.video){const sr=$('lstage').getBoundingClientRect();const VA=1920/912;let vw=sr.width,vh=vw/VA;if(vh>sr.height){vh=sr.height;vw=vh*VA}v.style.width=vw+'px';v.style.height=vh+'px';
+ {const v=$('lvid');if(P&&P.video){const sr=$('lstage').getBoundingClientRect();const VA=1920/912;setStageFor(VA);const sr2=$('lstage').getBoundingClientRect();let vw=sr2.width,vh=vw/VA;if(vh>sr2.height){vh=sr2.height;vw=vh*VA}v.style.width=vw+'px';v.style.height=vh+'px';
   if(v.dataset.src!==P.video){v.dataset.src=P.video;v.poster=pimg(P.img).replace('img/m/','img/');v.src=(innerWidth<760)?P.vm:P.video}v.hidden=false;limg.hidden=true;$('lt').classList.add('has-vid')}
   else{if(!v.paused)v.pause();v.hidden=true;limg.hidden=false;$('lt').classList.remove('has-vid')}}
  const A=ambFlip?$('ambA'):$('ambB'),B=ambFlip?$('ambB'):$('ambA');ambFlip=!ambFlip;A.style.backgroundImage=`url(${w.thumb})`;A.classList.add('on');B.classList.remove('on');
