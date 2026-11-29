@@ -110,7 +110,9 @@ nav button:focus-visible{outline:none}
 .lt{position:fixed;inset:0;z-index:20;color:#EFE9DF;background-color:#121110;display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr) minmax(240px,300px);grid-template-rows:auto minmax(0,1fr) auto;column-gap:clamp(20px,3vw,48px);padding:20px var(--pad) 18px;opacity:0;pointer-events:none;transition:opacity .45s}
 .lt.show{opacity:1;pointer-events:auto}
 .lt .bgk{position:absolute;inset:0;background:#141210;z-index:-2}
-.lt .ambwrap{position:fixed;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
+.lt .ambwrap{position:fixed;inset:0;overflow:hidden;z-index:1;pointer-events:none;transform:translateZ(0)}
+.lt>.bgk{z-index:0}
+.lt>.hd,.lt>.stage,.lt>.left,.lt>.right,.lt>.strip{position:relative;z-index:2}
 .amb{position:absolute;inset:-10%;z-index:-1;background-size:cover;background-position:center;filter:blur(90px) saturate(1.5);opacity:0;transform:scale(1.2);transition:opacity 1.2s}
 .lt .amb.on{opacity:.42}
 .lt .hd{grid-column:1/4;display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:10px}
