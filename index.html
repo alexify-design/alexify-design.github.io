@@ -64,9 +64,9 @@ nav button{font-size:14px;padding:6px 0;position:relative}
 nav button::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
 nav button:hover::after,nav button:focus-visible::after{transform:scaleX(1);transform-origin:left}
 nav button:focus-visible{outline:none}
-.foot{left:0;right:0;bottom:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px;padding:0 var(--pad) 22px;pointer-events:none}
+.foot{left:0;right:0;bottom:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px;padding:0 var(--pad) 58px;pointer-events:none}
 .foot>*{pointer-events:auto}
-.title{overflow:hidden;padding-bottom:.08em}
+.title{overflow:hidden;padding-bottom:.26em;margin-bottom:-.18em}
 .title h1{font:400 clamp(48px,7.2vw,124px)/.95 var(--serif);letter-spacing:-.025em;white-space:nowrap}
 .title h1 span{display:inline-block}
 .sub{display:flex;gap:18px;color:var(--grey);font-size:13px;margin-top:10px;flex-wrap:wrap}
@@ -80,7 +80,7 @@ nav button:focus-visible{outline:none}
 .seg button[aria-pressed=true]{color:var(--ink)}
 .seg button[aria-pressed=true]::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--ink);margin-right:7px;vertical-align:middle;position:relative;top:-1px}
 .seg button:hover,.seg button:focus-visible{color:var(--ink);outline:none}
-.ticks{left:50%;bottom:30px;transform:translateX(-50%);display:flex;align-items:flex-end;gap:7px;height:30px;padding:14px 10px 0;touch-action:none;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.ticks{left:50%;bottom:12px;transform:translateX(-50%);display:flex;align-items:flex-end;gap:7px;height:30px;padding:14px 10px 0;touch-action:none;cursor:ew-resize;user-select:none;-webkit-user-select:none}
 .ticks.scrub button{pointer-events:none}
 .lt .hd{min-width:0;gap:10px}.lt .hd .nm{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.lt .ctl{flex-shrink:0}
 .ticks button{width:2px;height:12px;background:#4A4640;transition:height .5s var(--ease),background .3s;position:relative;padding:0 4px;background-clip:content-box;box-sizing:content-box}
@@ -554,7 +554,7 @@ let atmoFlip=false;const setAtmo=c=>{atmoFlip=!atmoFlip;const on=$(atmoFlip?'atm
 const setChap=w=>{const el=$('chap');if(w.ch==null){el.innerHTML='';curCh=-1;setAtmo(null);return}if(w.ch===curCh)return;curCh=w.ch;const c=CH[w.ch];setAtmo(c);el.innerHTML=`<span>Chapter ${c.n}</span><b>${esc(c.t)}</b>`;if(interReady&&!document.body.classList.contains('open'))showInter(w.ch)};
 const rollTitle=w=>{setChap(w);const h=$('ttl');if(shownTitle===w.t)return;shownTitle=w.t;
  const old=[...h.querySelectorAll('.c')];old.forEach((s,k)=>s.animate([{transform:'none',opacity:1},{transform:'translateY(-100%)',opacity:0}],{duration:RM?1:420,delay:k*12,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'}));
- setTimeout(()=>{h.innerHTML=splitWords(w.t,()=>'');[...h.querySelectorAll('.c')].forEach((s,k)=>s.animate([{transform:'translateY(105%)'},{transform:'none'}],{duration:RM?1:900,delay:k*22,easing:'cubic-bezier(.22,.8,.18,1)',fill:'backwards'}))},RM?0:300);
+ setTimeout(()=>{h.innerHTML=splitWords(w.t,()=>'');[...h.querySelectorAll('.c')].forEach((s,k)=>s.animate([{transform:'translateY(135%)'},{transform:'none'}],{duration:RM?1:900,delay:k*22,easing:'cubic-bezier(.22,.8,.18,1)',fill:'backwards'}))},RM?0:300);
  $('sub').innerHTML=`<span class="num">${w.no}</span><span>${typeName(w)}</span>${w.y?`<span class="num">${w.y}</span>`:''}<span>${esc(w.md)}</span>${w.sr?`<span class="s">${esc(w.sr)}</span>`:''}`};
 
 /* ---------- WebGL reel ---------- */
