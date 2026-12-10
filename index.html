@@ -132,8 +132,8 @@ nav button:focus-visible{outline:none}
 .lt h2{font:400 clamp(36px,3.4vw,56px)/1 var(--serif);letter-spacing:-.02em;margin:14px 0 12px;text-wrap:balance}
 .lt h2 span{display:inline-block}
 .lt .pg{list-style:none;margin:4px 0 14px;padding:0;display:grid;gap:2px;max-width:22em}
-.lt .pg button{display:flex;gap:12px;align-items:baseline;width:100%;padding:5px 0;color:#8E877D;font-size:13px;text-align:left;border-top:1px solid rgba(239,233,223,.1);transition:color .3s,padding .4s var(--ease)}
-.lt .pg button span{font-size:11px;color:#6F6A63}
+.lt .pg button{display:flex;gap:12px;align-items:baseline;width:100%;padding:5px 0;color:rgba(239,233,223,.62);text-shadow:0 1px 8px rgba(0,0,0,.18);font-size:13px;text-align:left;border-top:1px solid rgba(239,233,223,.1);transition:color .3s,padding .4s var(--ease)}
+.lt .pg button span{font-size:11px;color:rgba(239,233,223,.45);min-width:1.6em}
 .lt .pg button:hover{color:#EFE9DF}
 .lt .pg button[aria-current=true]{color:#EFE9DF;padding-left:8px}
 .lt .pg button[aria-current=true] span{color:#F2C14E}
@@ -649,7 +649,7 @@ const fillLT=(dir)=>{const it=list[active],w=it.w;if(ltI!==w.i)ltTop();if(ltI!==
   if(v.dataset.src!==P.video){v.dataset.src=P.video;v.poster=pimg(P.img).replace('img/m/','img/');v.src=(innerWidth<760)?P.vm:P.video}v.hidden=false;limg.hidden=true;$('lt').classList.add('has-vid')}
   else{if(!v.paused)v.pause();v.hidden=true;limg.hidden=false;$('lt').classList.remove('has-vid')}}
  {const pgo=w.pages&&w.pages[pg],src=(pgo&&(pgo.poster||pgo.img))||w.thumb;if(lt.dataset.amb!==src){lt.dataset.amb=src;const A=ambFlip?$('ambA'):$('ambB'),B=ambFlip?$('ambB'):$('ambA');ambFlip=!ambFlip;A.style.backgroundImage=`url(${src})`;A.classList.add('on');B.classList.remove('on')}}
- $('lleft').innerHTML=`<p class="no">${w.no}</p><h2>${splitWords(w.t,(k)=>RM?'':`animation:up .8s cubic-bezier(.22,.8,.18,1) ${.1+k*.022}s both`)}</h2>${w.sr?`<p class="sr">${esc(w.sr)}</p>`:''}${P?`<ol class="pg" aria-label="Pages in this project">${w.pages.map((q,k)=>`<li><button data-pg="${k}" aria-current="${k===pg}"><span class="num">${String(k+1).padStart(2,'0')}</span>${esc(q.t)}</button></li>`).join('')}</ol><p class="ds">${esc(P.d)}</p>`:`<p class="ds">${esc(w.d)}</p>`}`;
+ $('lleft').innerHTML=`<p class="no">${w.no}</p><h2>${splitWords(P&&pg>0?P.t:w.t,(k)=>RM?'':`animation:up .8s cubic-bezier(.22,.8,.18,1) ${.1+k*.022}s both`)}</h2>${(()=>{const sr=P&&pg>0?w.t+(w.sr?' · '+w.sr:''):w.sr;return sr?`<p class="sr">${esc(sr)}</p>`:''})()}${P?`<ol class="pg" aria-label="Pages in this project">${w.pages.map((q,k)=>`<li><button data-pg="${k}" aria-current="${k===pg}"><span class="num">${String(k+1).padStart(2,'0')}</span>${esc(q.t)}</button></li>`).join('')}</ol><p class="ds">${esc(P.d)}</p>`:`<p class="ds">${esc(w.d)}</p>`}`;
  $('lright').innerHTML=`<dl><dt>Type</dt><dd>${typeName(w)}</dd>${w.y?`<dt>Year</dt><dd class="num">${w.y}</dd>`:''}<dt>Medium</dt><dd>${esc(w.md)}</dd>${P?`<dt>${w.pl||(/zine/i.test(w.md)?'Page':'Spread')}</dt><dd class="num">${pg+1} / ${w.pages.length}</dd>`:''}</dl>${(()=>{const st=P?(pg===0&&w.st?w.st+'\n\n'+P.st:P.st):w.st;return st?`<div class="pv"><p class="k">Behind the story</p><p class="pt">${esc(st)}</p><button class="more" data-bts aria-expanded="false" hidden>Read more →</button></div>`:''})()}`;
  requestAnimationFrame(()=>{const t=$('lright').querySelector('.pt'),b=$('lright').querySelector('.pv .more');if(!t)return;const over=t.clientHeight?t.scrollHeight>t.clientHeight+2:t.textContent.length>300;b.hidden=!over;t.classList.toggle('cut',over)});
  {const st=P?(pg===0&&w.st?w.st+'\n\n'+P.st:P.st):w.st,tx=$('btstx');tx.textContent=st||'The story behind this one is still being written.';tx.classList.toggle('empty',!st);if(storyOn){tx.style.animation='none';void tx.offsetWidth;tx.style.animation=''}}
