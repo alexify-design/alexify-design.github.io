@@ -24,10 +24,10 @@
 /* VOICE  restrained, cinematic, adult: the work is the interface
    IDEA   a curved wall of individual works you travel along like a reel; colour arrives only at the centre
    PICTURE WebGL planes on an arc that bend, stretch and split colour with your speed, and morph full-screen when opened
-   COLOUR night ink #121110, paper text #EFE9DF, grey #9A9389, one accent #D08A8F
+   COLOUR night ink #121110, paper text #EFE9DF, grey #9A9389, one accent #F2C14E
    TYPE   Instrument Serif for the title of the work in focus, Inter Tight for everything else
    LAYOUT header; the reel across the middle; the focused work's title bottom-left, counter and filters bottom-right, a tick map at the foot */
-:root{color-scheme:dark;--bg:#121110;--ink:#EFE9DF;--grey:#9A9389;--line:rgba(239,233,223,.14);--accent:#D08A8F;--serif:'Instrument Serif',Georgia,'Times New Roman',serif;--sans:'Inter Tight',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;--ease:cubic-bezier(.22,.8,.18,1);--pad:max(3vw,16px)}
+:root{color-scheme:dark;--bg:#121110;--ink:#EFE9DF;--grey:#9A9389;--line:rgba(239,233,223,.14);--accent:#F2C14E;--serif:'Instrument Serif',Georgia,'Times New Roman',serif;--sans:'Inter Tight',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;--ease:cubic-bezier(.22,.8,.18,1);--pad:max(3vw,16px)}
 *{box-sizing:border-box;min-width:0}
 html{background:#121110}html,body{margin:0;height:100%;overflow:hidden;background:#121110;color:var(--ink);overscroll-behavior:none}
 body{font:400 14px/1.45 var(--sans);-webkit-font-smoothing:antialiased;font-kerning:normal;user-select:none}
@@ -136,8 +136,8 @@ nav button:focus-visible{outline:none}
 .lt .pg button span{font-size:11px;color:#6F6A63}
 .lt .pg button:hover{color:#EFE9DF}
 .lt .pg button[aria-current=true]{color:#EFE9DF;padding-left:8px}
-.lt .pg button[aria-current=true] span{color:#D08A8F}
-.lt .sr{color:#D08A8F;font-size:13px;margin-bottom:10px}
+.lt .pg button[aria-current=true] span{color:#F2C14E}
+.lt .sr{color:#F2C14E;font-size:13px;margin-bottom:10px}
 .lt .ds{color:#B5AEA4;font-size:14px;max-width:24em}
 .lt .stage{position:relative;min-height:0;display:flex;align-items:center;justify-content:center}
 .lt .stage video{display:block;background:#000;box-shadow:0 40px 90px rgba(0,0,0,.45);transition:opacity .6s var(--ease),transform .6s var(--ease)}
@@ -154,12 +154,12 @@ nav button:focus-visible{outline:none}
 .bts .in{max-width:min(34em,86%);text-align:left}
 @media(min-width:861px){.bts{overflow-y:auto;overscroll-behavior:contain;place-items:start center;padding:7vh 0 10vh;-webkit-mask-image:linear-gradient(transparent,#000 7%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 7%,#000 88%,transparent);scrollbar-width:none}.bts::-webkit-scrollbar{display:none}.bts .in{margin:auto 0}}
 @media(max-width:860px){.bts{position:fixed;inset:0;z-index:40;background:rgba(18,17,16,.94);overflow-y:auto;place-items:start;padding:calc(env(safe-area-inset-top) + 96px) 28px calc(env(safe-area-inset-bottom) + 60px)}.bts .in{max-width:100%}.bts .tx{font-size:24px}}
-.bts .k{font:400 12px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:#D08A8F;margin-bottom:18px}
+.bts .k{font:400 12px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:#F2C14E;margin-bottom:18px}
 .bts .tx{white-space:pre-line;font:400 clamp(19px,1.55vw,26px)/1.5 var(--serif);color:#F1EBE1;text-wrap:pretty;margin-bottom:26px}
 .lt.story-on .bts .tx{animation:rise .7s var(--ease) .1s both}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .bts .tx.empty{color:#9A9389;font-style:italic}
-.lt .right .more{font:400 13px var(--sans);color:#D08A8F;text-align:left;padding:10px 0;border-top:1px solid rgba(239,233,223,.14);width:100%}
+.lt .right .more{font:400 13px var(--sans);color:#F2C14E;text-align:left;padding:10px 0;border-top:1px solid rgba(239,233,223,.14);width:100%}
 .lt .right .more:hover{color:#EFE9DF}
 .lt .stage img.in-r{animation:inR .9s cubic-bezier(.22,.8,.18,1)}
 .lt .stage img.in-l{animation:inL .9s cubic-bezier(.22,.8,.18,1)}
