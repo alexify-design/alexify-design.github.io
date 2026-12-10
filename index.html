@@ -161,6 +161,12 @@ nav button:focus-visible{outline:none}
 .bts .tx.empty{color:#9A9389;font-style:italic}
 .lt .right .more{font:400 13px var(--sans);color:#F2C14E;text-align:left;padding:10px 0;border-top:1px solid rgba(239,233,223,.14);width:100%}
 .lt .right .more:hover{color:#EFE9DF}
+.lt .right .pv{border-top:1px solid rgba(239,233,223,.14);padding-top:18px;margin-top:4px}
+.lt .right .pv .k{font:400 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#F2C14E;margin-bottom:12px}
+.lt .right .pv .pt{font:400 clamp(16px,1.15vw,19px)/1.5 var(--serif);color:rgba(239,233,223,.86);white-space:pre-line;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:9;overflow:hidden}
+.lt .right .pv .pt.cut{-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.lt .right .pv .more{border-top:0;padding:12px 0 0}
+@media(max-width:860px){.lt .right .pv .pt{-webkit-line-clamp:5}}
 .lt .stage img.in-r{animation:inR .9s cubic-bezier(.22,.8,.18,1)}
 .lt .stage img.in-l{animation:inL .9s cubic-bezier(.22,.8,.18,1)}
 @keyframes inR{from{clip-path:inset(0 0 0 100%);transform:translateX(50px);filter:brightness(1.5) blur(8px)}to{clip-path:inset(0);transform:none;filter:none}}
@@ -642,7 +648,8 @@ const fillLT=(dir)=>{const it=list[active],w=it.w;if(ltI!==w.i)ltTop();if(ltI!==
   else{if(!v.paused)v.pause();v.hidden=true;limg.hidden=false;$('lt').classList.remove('has-vid')}}
  {const pgo=w.pages&&w.pages[pg],src=(pgo&&(pgo.poster||pgo.img))||w.thumb;if(lt.dataset.amb!==src){lt.dataset.amb=src;const A=ambFlip?$('ambA'):$('ambB'),B=ambFlip?$('ambB'):$('ambA');ambFlip=!ambFlip;A.style.backgroundImage=`url(${src})`;A.classList.add('on');B.classList.remove('on')}}
  $('lleft').innerHTML=`<p class="no">${w.no}</p><h2>${splitWords(w.t,(k)=>RM?'':`animation:up .8s cubic-bezier(.22,.8,.18,1) ${.1+k*.022}s both`)}</h2>${w.sr?`<p class="sr">${esc(w.sr)}</p>`:''}${P?`<ol class="pg" aria-label="Pages in this project">${w.pages.map((q,k)=>`<li><button data-pg="${k}" aria-current="${k===pg}"><span class="num">${String(k+1).padStart(2,'0')}</span>${esc(q.t)}</button></li>`).join('')}</ol><p class="ds">${esc(P.d)}</p>`:`<p class="ds">${esc(w.d)}</p>`}`;
- $('lright').innerHTML=`<dl><dt>Type</dt><dd>${typeName(w)}</dd>${w.y?`<dt>Year</dt><dd class="num">${w.y}</dd>`:''}<dt>Medium</dt><dd>${esc(w.md)}</dd>${P?`<dt>${w.pl||(/zine/i.test(w.md)?'Page':'Spread')}</dt><dd class="num">${pg+1} / ${w.pages.length}</dd>`:''}</dl><button class="more" data-bts>Behind the story →</button>`;
+ $('lright').innerHTML=`<dl><dt>Type</dt><dd>${typeName(w)}</dd>${w.y?`<dt>Year</dt><dd class="num">${w.y}</dd>`:''}<dt>Medium</dt><dd>${esc(w.md)}</dd>${P?`<dt>${w.pl||(/zine/i.test(w.md)?'Page':'Spread')}</dt><dd class="num">${pg+1} / ${w.pages.length}</dd>`:''}</dl>${(()=>{const st=P?(pg===0&&w.st?w.st+'\n\n'+P.st:P.st):w.st;return st?`<div class="pv"><p class="k">Behind the story</p><p class="pt">${esc(st)}</p><button class="more" data-bts hidden>Read more →</button></div>`:''})()}`;
+ requestAnimationFrame(()=>{const t=$('lright').querySelector('.pt'),b=$('lright').querySelector('.pv .more');if(!t)return;const over=t.clientHeight?t.scrollHeight>t.clientHeight+2:t.textContent.length>300;b.hidden=!over;t.classList.toggle('cut',over)});
  {const st=P?(pg===0&&w.st?w.st+'\n\n'+P.st:P.st):w.st,tx=$('btstx');tx.textContent=st||'The story behind this one is still being written.';tx.classList.toggle('empty',!st);if(storyOn){tx.style.animation='none';void tx.offsetWidth;tx.style.animation=''}}
  document.querySelectorAll('#lstrip button').forEach(b=>{const on=+b.dataset.go===w.i;b.classList.toggle('on',on);if(on){const st=$('lstrip');st.scrollTo({left:b.offsetLeft-st.clientWidth/2+b.offsetWidth/2,behavior:RM?'auto':'smooth'})}});
  history.replaceState(null,'','#'+w.key)};
